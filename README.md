@@ -1,5 +1,7 @@
 # MatoiFleet
 
+<img src="assets/matoi-standard.png" width="72" height="72" alt="MatoiFleet fire brigade standard">
+
 MatoiFleet is a project for managing NixOS computers from a central server. The first release is intended for people who want to run the service themselves. Administrators will be able to adopt an existing installation or prepare a machine from an empty disk.
 
 ## Each installation owns its private key
@@ -24,3 +26,5 @@ Keeping Guard's CPU time and memory use low is a design priority. As Guard gains
 ## The name
 
 A *matoi* was the standard of an Edo firefighting brigade. *Fleet* is the group of computers under management. Beacon is the signal the group can find, and Guard is the agent stationed on each computer. The suffix *ctl* in `matoictl` stands for *control*.
+
+The standard marks MatoiFleet project documentation. Our mascot is a [Shiba Inu wearing a fire brigade headband](assets/shiba.png).
