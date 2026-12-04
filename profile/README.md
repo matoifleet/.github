@@ -12,7 +12,7 @@ The administrative client uses mutual TLS to check Beacon’s health and manage 
 
 ## Hybrid key exchange
 
-On the development branches, the administrative client and Beacon require TLS 1.3 with `X25519MLKEM768` for their connection. Beacon requires the same group when connecting to PostgreSQL. It combines X25519 with ML-KEM-768 to protect the confidentiality of recorded traffic against future attacks. A peer offering only a classical key exchange cannot connect. The installation certificates currently use ECDSA signatures. Guard enrollment and the live installer will use the transport policy as their network connections are developed. [ML-KEM standard](https://csrc.nist.gov/pubs/fips/203/final)
+On the development branches, the administrative client and Beacon require TLS 1.3 with `X25519MLKEM768` for their connection. Beacon requires the same group when connecting to PostgreSQL. It combines X25519 with ML-KEM-768 to protect the confidentiality of recorded traffic against future attacks. A peer offering only a classical key exchange cannot connect. New installations of Beacon, Guard and the CLI generate local ML-DSA-65 keys and use them to sign their certificates. Upgrades keep previously enrolled identities and their fingerprints. Guard enrollment and the live installer will use the transport policy as their network connections are developed. [ML-KEM standard](https://csrc.nist.gov/pubs/fips/203/final)
 
 ## Components
 
