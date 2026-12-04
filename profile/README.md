@@ -8,7 +8,11 @@ MatoiFleet is a project for managing NixOS computers from a central server. The 
 
 Beacon, Guard and the administrative client each generate a separate private key and self-signed certificate where they run. Each program reuses its identity after restart. Peers can verify a public certificate while the private key stays on its original machine.
 
-The administrative client connects to Beacon over TLS 1.3 with mutual authentication. It can check Beacon's health and create or read computer records. The development branches also support named operators, groups and permissions. Guard can generate its identity locally. Guard enrollment and operating system installation are planned.
+The administrative client uses mutual TLS to check Beacon’s health and manage computer records. The development branches also support named operators, groups and permissions.
+
+## Hybrid key exchange
+
+On the development branches, the administrative client and Beacon require TLS 1.3 with `X25519MLKEM768` for their connection. Beacon requires the same group when connecting to PostgreSQL. It combines X25519 with ML-KEM-768 to protect the confidentiality of recorded traffic against future attacks. A peer offering only a classical key exchange cannot connect. The installation certificates currently use ECDSA signatures. Guard enrollment and the live installer will use the transport policy as their network connections are developed. [ML-KEM standard](https://csrc.nist.gov/pubs/fips/203/final)
 
 ## Components
 
@@ -20,6 +24,8 @@ The administrative client connects to Beacon over TLS 1.3 with mutual authentica
 | `matoi-installer` | The planned live USB will start new installations and support connections with limited bandwidth. |
 
 ## Guard's resource budget
+
+Guard’s NixOS module installs the agent and generates its identity once on the target machine. Later builds that keep the module enabled reuse that identity from persistent storage. Its initialization service exits when it finishes.
 
 Keeping Guard's CPU time and memory use low is a design priority. As Guard gains a resident mode, we plan to measure it at idle, during synchronization and while Beacon is unreachable. Published figures will identify the build, machine, workload and measurement interval.
 
